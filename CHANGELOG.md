@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.0.2 — Documentación API + instalador
+
+- `docs/api-xui-one/`: documentación MIT del **Admin API** de XUI.ONE (59 acciones:
+  streams, lines, server stats, cache, backup…) y de la **API Xtream** del player.
+  Origen: `worldofiptvcom/xui-one-api-docs` (LICENSE incluido).
+- `docs/api-xui-one/LEEME.md`: cómo autenticar (`access-code` + `api_key`) y endpoints.
+- `install.sh`: instalador desde GitHub (modos `branding`, `full`, `check`).
+- `device.php`: sin credenciales embebidas (lee `config/av-db.cred`).
+
 ## v1.0.1 — Reparación de la fuente decodificada
 
 ### Añadido

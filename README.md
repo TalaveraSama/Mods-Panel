@@ -31,6 +31,8 @@ rebrandeada, hace preflight `php -l`), `check` (estado). Detalles en
 | `docs/MOTOR.md` | Dónde está el motor de FFmpeg y de monitoreo (sin cambios de lógica) |
 | `docs/LINT.md` | Resultado del `php -l` y errores heredados de la decodificación |
 | `docs/INSTALACION.md` | Cómo aplicar el tema/rebranding en el servidor |
+| `docs/api-xui-one/` | Documentación **MIT** del Admin API de XUI.ONE (59 acciones) + API Xtream del player (`LEEME.md`) |
+| `install.sh` | Instalador desde GitHub (`branding` / `full` / `check`) |
 
 ## Qué se rebrandeó
 
