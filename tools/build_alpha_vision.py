@@ -168,6 +168,19 @@ def main() -> int:
     import repair_decoded
     repair_decoded.repair(args.out)
     print("4) repair_decoded aplicado")
+
+    # 5) extras propios de Alpha Vision (av-admin, device.php, config.json)
+    extra = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "extra"))
+    if os.path.isdir(extra):
+        n = 0
+        for dp, dn, fn in os.walk(extra):
+            for f in fn:
+                sf = os.path.join(dp, f)
+                tf = os.path.join(args.out, os.path.relpath(sf, extra))
+                os.makedirs(os.path.dirname(tf), exist_ok=True)
+                shutil.copy2(sf, tf)
+                n += 1
+        print("5) extras Alpha Vision copiados:", n)
     return 0
 
 
