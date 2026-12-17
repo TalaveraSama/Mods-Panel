@@ -1,0 +1,7 @@
+# Artefactos temporales del build / lint
+_scratch/
+*.tgz
+__pycache__/
+*.pyc
+*.bak-*
+*.orig-*

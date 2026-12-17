@@ -1,0 +1,27 @@
+# Changelog
+
+## v1.0.0 — Alpha Vision Panel (rebranding de XUI.one 1.5.13)
+
+### Añadido
+- `alpha-vision/`: panel completo rebrandeado (fuente PHP decodificada + assets del XUI real).
+- `tools/build_alpha_vision.py`: generador reproducible del rebranding.
+- `source/xui-1.5.13-decoded/`: fuente original decodificada de referencia.
+- `runtime/`: assets y endpoints traídos de la instalación XUI.one 1.5.13.
+- `docs/`: REBRANDING, MOTOR (FFmpeg + monitoreo), LINT, INSTALACION.
+- `install/alpha-vision-nginx.conf`: `config.json`, `/av-admin/`, `sub_filter` del puerto 443
+  y de los textos de marca visibles.
+- Extras Alpha Vision: `www/av-admin/index.php` (editor del config.json),
+  `www/device.php` (vinculación de dispositivos), `www/config.json`.
+
+### Cambiado (solo marca visible; lógica intacta)
+- 70 archivos PHP: `XUI.one` → `Alpha Vision`, `XUI` visible → `Alpha Vision`,
+  títulos del login, enlaces visibles de facturación → `alphadigitalnic.xyz`.
+- Tema ámbar `#F0A732`, logos Alpha Vision, favicon y fondo de login.
+
+### Verificado
+- `php -l` (PHP 7.4.10): mismos 12 errores heredados de la decodificación; 0 nuevos.
+- En producción (XUI ionCube): título del login ya muestra `Alpha Vision · Login`.
+
+### Pendiente
+- Corregir los 12 archivos con errores heredados de la decodificación antes de desplegar
+  el PHP `alpha-vision/` en producción (ver `docs/LINT.md`).
