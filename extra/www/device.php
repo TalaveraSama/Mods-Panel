@@ -5,9 +5,13 @@ function jout(array $d, int $c = 200): void { http_response_code($c); echo json_
 function req(string $k, string $d = ''): string { return trim((string)($_POST[$k] ?? $_GET[$k] ?? $d)); }
 
 $db = null;
+$credFile = '/home/xui/config/av-db.cred';
+$cred = is_readable($credFile) ? trim((string) file_get_contents($credFile)) : '';
+[$dbUser, $dbPass] = array_pad(explode(':', $cred, 2), 2, '');
+if ($dbUser === '') { jout(['registered' => false, 'error' => 'db_not_configured'], 500); }
 $cands = [
-    ['mysql:unix_socket=/run/mysqld/mysqld.sock;dbname=xui;charset=utf8mb4', 'avx', 'AvDb2026x!'],
-    ['mysql:host=127.0.0.1;dbname=xui;charset=utf8mb4', 'avx', 'AvDb2026x!'],
+    ['mysql:unix_socket=/run/mysqld/mysqld.sock;dbname=xui;charset=utf8mb4', $dbUser, $dbPass],
+    ['mysql:host=127.0.0.1;dbname=xui;charset=utf8mb4', $dbUser, $dbPass],
 ];
 foreach ($cands as $c) {
     try { $db = new PDO($c[0], $c[1], $c[2], [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_TIMEOUT => 5]); break; }

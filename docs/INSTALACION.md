@@ -3,6 +3,55 @@
 Referencia: XUI.one 1.5.13 en `/home/xui` · PHP 7.4.10 · servicio `xuione` · nginx XUI en
 `/home/xui/bin/nginx/sbin/nginx` · BD MySQL `xui`.
 
+## Instalador desde GitHub (recomendado)
+
+Un comando, en el servidor y como root:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/TalaveraSama/Mods-Panel/main/install.sh | sudo bash -s -- branding
+```
+
+Hace todo solo: descarga el repo (`codeload.github.com`), **respalda** en
+`/root/rollback/xui-pre-alpha-vision-<fecha>.tar.gz` (admin/assets, custom.conf,
+www/config.json, device.php, av-admin), copia logos/tema/av-admin/device.php/config.json,
+añade el snippet nginx si no está y recarga nginx. Después verifica.
+
+### Modos
+
+| Modo | Qué hace |
+|---|---|
+| `branding` (por defecto) | Tema + logos Alpha Vision, `/av-admin/`, `device.php`, `config.json` y nginx. **Seguro sobre producción.** |
+| `full` | Despliega la fuente PHP rebrandeada `alpha-vision/`. Antes corre `php -l`: **hoy se niega** (quedan 4 archivos con error heredado del decodificador). |
+| `check` | Muestra el estado (servicio, config.json, device.php, av-admin, nginx -t). |
+
+### Variables
+
+```bash
+# opcional: otra ruta / otra rama
+XUI_HOME=/home/xui AV_REPO=TalaveraSama/Mods-Panel AV_BRANCH=main
+
+# opcional: credenciales MySQL para device.php (crea config/av-db.cred, chmod 600)
+AV_DB_USER=usuario AV_DB_PASS=clave \
+  curl -fsSL https://raw.githubusercontent.com/TalaveraSama/Mods-Panel/main/install.sh \
+  | sudo -E bash -s -- branding
+```
+
+Sin `AV_DB_USER`, `device.php` responde `db_not_configured` hasta crear a mano
+`/home/xui/config/av-db.cred` con `usuario:clave`.
+
+### Sin pipe (por si prefieres revisarlo antes)
+
+```bash
+curl -fsSLo /tmp/av-install.sh https://raw.githubusercontent.com/TalaveraSama/Mods-Panel/main/install.sh
+sudo bash /tmp/av-install.sh branding
+```
+
+> Nota: el repo es público y su historial contiene una credencial de BD antigua usada en
+> `device.php` (usuario `avx`). **Rótala** (o borra ese usuario) si aún existe; la versión
+> actual del archivo ya lee las credenciales de `config/av-db.cred`, no las lleva dentro.
+
+## Instalación manual (equivalente paso a paso)
+
 ## Estado actual del servidor (producción)
 
 - `xuione.service` activo · panel en `https://tvadmin.alphadigitalnic.xyz/W9uBMKpr/`

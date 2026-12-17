@@ -5,6 +5,17 @@ intactos el **motor de streaming (FFmpeg)** y el **motor de monitoreo** original
 
 > Base: XUI.one 1.5.13 · PHP 7.4 · panel admin + player + reseller + crons + includes + www.
 
+## Instalación rápida (desde GitHub)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/TalaveraSama/Mods-Panel/main/install.sh \
+  | sudo bash -s -- branding
+```
+
+Modos: `branding` (tema/logos/extras sobre un XUI existente · seguro), `full` (fuente PHP
+rebrandeada, hace preflight `php -l`), `check` (estado). Detalles en
+[`docs/INSTALACION.md`](docs/INSTALACION.md).
+
 ## Contenido del repositorio
 
 | Ruta | Qué es |
