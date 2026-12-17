@@ -77,6 +77,7 @@ class Database
 			exit(json_encode(['error' => 'MySQL: ' . $E0f0519e12b13b6b->getMessage()]));
 		}
 
+		label19:
 		$this->dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 		$this->connected = true;
 		return true;
@@ -97,6 +98,7 @@ class Database
 			return false;
 		}
 
+		label21:
 		$this->dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 		$this->connected = true;
 		return true;

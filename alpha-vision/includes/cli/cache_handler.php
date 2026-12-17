@@ -166,7 +166,7 @@ try {
 	}
 
 	sleep(1);
-	goto label320;
+	goto label42;   // [alpha-vision] goto perdido -> bucle principal
 }
 catch (Exception $E0f0519e12b13b6b) {
 	echo 'Error!' . "\n";

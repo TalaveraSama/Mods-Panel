@@ -13,6 +13,7 @@ intactos el **motor de streaming (FFmpeg)** y el **motor de monitoreo** original
 | `source/xui-1.5.13-decoded/` | Fuente PHP decodificada original de XUI.one 1.5.13 (referencia, 294 archivos) |
 | `runtime/` | Assets y endpoints tomados de la instalación XUI.one real (admin/assets, player css/js, www/stream, incluye `includes/langs`, `includes/python`) |
 | `tools/build_alpha_vision.py` | Script que **regenera** `alpha-vision/` a partir de `source/` + `runtime/` |
+| `tools/repair_decoded.py` | Repara las etiquetas `goto` perdidas por el decodificador (lo llama el build) |
 | `install/` | Snippets de nginx y guía de despliegue |
 | `docs/` | Detalle del rebranding, del motor y del estado del código |
 | `docs/REBRANDING.md` | Reglas de sustitución y alcance |
@@ -60,11 +61,12 @@ El script es idempotente: recrea `alpha-vision/` desde cero aplicando las reglas
 ## Estado importante (leer antes de desplegar)
 
 - El rebranding **no añade errores de sintaxis**: `php -l` da exactamente los mismos 12 archivos
-  con error que la fuente decodificada original (see `docs/LINT.md`).
-- Esos 12 errores **vienen de la decodificación** (etiquetas `goto` que el decodificador perdió,
-  un `implements` partido, una línea de warning incrustada). Por eso el código decodificado
-  **no se puede poner en producción tal cual**: el panel productivo sigue usando los `.php`
-  originales ionCube (funcionan) con el tema/logos Alpha Vision ya aplicados.
+  con error que la fuente decodificada original (ver `docs/LINT.md`).
+- `tools/repair_decoded.py` repara las etiquetas `goto` perdidas y errores de sintaxis
+  heredados: quedan **4 archivos** con `goto into loop/switch` (flujo de control destruido por
+  el decodificador, requiere reconstrucción manual). Detalle completo en `docs/LINT.md`.
+- Por eso el rebrandeado **no se puede poner en producción tal cual**: el panel productivo sigue
+  usando los `.php` originales ionCube (funcionan) con el tema/logos Alpha Vision ya aplicados.
 - Los assets de `alpha-vision/` (logos, tema ámbar, fondo del login) y los extras `www/av-admin`,
   `www/device.php`, `www/config.json` **sí se pueden usar directamente**.
 

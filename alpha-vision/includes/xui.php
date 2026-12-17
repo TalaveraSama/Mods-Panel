@@ -1381,7 +1381,7 @@ class XUI
 			$e902d00b48fba8a8 = array_values(array_filter(explode("\n", shell_exec('v4l2-ctl --list-devices'))));
 
 			if (!is_array($e902d00b48fba8a8)) {
-				goto label48;
+				goto label_av_xui_1384;   // [alpha-vision] goto perdido
 			}
 
 			foreach ($e902d00b48fba8a8 as $Bb672d1983256a93 => $ce0840c647e1bbc7) {
@@ -1399,6 +1399,7 @@ class XUI
 		catch (Exception $E0f0519e12b13b6b) {
 		}
 
+		label_av_xui_1384:
 		return $B9869413eae86beb;
 	}
 

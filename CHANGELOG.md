@@ -1,5 +1,20 @@
 # Changelog
 
+## v1.0.1 — Reparación de la fuente decodificada
+
+### Añadido
+- `tools/repair_decoded.py`: repara las etiquetas `goto` perdidas por el decodificador de ionCube
+  y los errores de sintaxis heredados (se ejecuta automáticamente desde el build).
+
+### Cambiado
+- `php -l`: de 12 archivos con error a **4** (los 4 restantes son `goto into loop/switch`,
+  flujo de control destruido que requiere reconstrucción manual — ver `docs/LINT.md`).
+  - Reparadas 15 etiquetas `goto` sin destino en 7 archivos.
+  - `includes/libs/m3u_v2.php`: `interface StreamInterface implements Iterator` → `extends Iterator`.
+  - `crons/root_signals.php`: eliminada una línea de warning de PHP incrustada por el decodificador.
+  - `player/episodes.php` y `player/movie.php`: paréntesis en ternarios anidados (compatibilidad PHP 8).
+- Documentación (`README.md`, `docs/LINT.md`) actualizada con el estado real.
+
 ## v1.0.0 — Alpha Vision Panel (rebranding de XUI.one 1.5.13)
 
 ### Añadido

@@ -163,6 +163,11 @@ def main() -> int:
                 changed_files += 1
                 changed_hits += sum(1 for a, b in TEXT_RULES if b in s2 and a in s) + 1
     print("3) rebrand PHP: %d archivos modificados" % changed_files)
+
+    # 4) reparaciones de las etiquetas goto que el decodificador dejo perdidas
+    import repair_decoded
+    repair_decoded.repair(args.out)
+    print("4) repair_decoded aplicado")
     return 0
 
 

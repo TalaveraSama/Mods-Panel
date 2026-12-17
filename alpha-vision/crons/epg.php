@@ -353,7 +353,7 @@ class EPG
 
 			label31:
 
-			goto label57;
+			goto label_av_epg_exit;
 
 			label32:
 
@@ -384,6 +384,7 @@ class EPG
 		catch (Exception $E0f0519e12b13b6b) {
 			XUI::Fc023cD5aAfC77F3('epg', 'EPG failed to process: ' . $fd51b5505224fc7c);
 		}
+		label_av_epg_exit:
 	}
 }
 

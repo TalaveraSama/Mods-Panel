@@ -4098,7 +4098,7 @@ function F8af02A007c4B90C()
 	foreach ($dd6d6da4a65a40fa as $D6be258a9043b749) {
 		try {
 			if (!(!$D6be258a9043b749->isDir && (strtolower(pathinfo($D6be258a9043b749->name)['extension']) == 'sql') && (0 < $D6be258a9043b749->size))) {
-				goto label61;
+				continue;   // [alpha-vision] goto perdido -> siguiente elemento
 			}
 
 			$F36e7d4d6716c100 = json_decode(json_encode($D6be258a9043b749, JSON_UNESCAPED_UNICODE), true);

@@ -58,6 +58,7 @@ class Database
 			exit(json_encode(['error' => 'MySQL: ' . $E0f0519e12b13b6b->getMessage()]));
 		}
 
+		label12:
 		$this->dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 		$this->connected = true;
 		$this->dbh->exec('SET NAMES utf8;');
@@ -79,6 +80,7 @@ class Database
 			return false;
 		}
 
+		label21:
 		$this->dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 		$this->connected = true;
 		$this->dbh->exec('SET NAMES utf8;');

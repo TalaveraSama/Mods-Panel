@@ -187,7 +187,7 @@ goto label161;
 
 label358:
 
-$a03b04712997db0a = ($b41097c951ee83d3['poster_path'] ? 'https://image.tmdb.org/t/p/w600_and_h900_bestv2' . $b41097c951ee83d3['poster_path'] : XUI::fCa722697178454b($d02ef9ae10a41939['cover']) ?: '');
+$a03b04712997db0a = ($b41097c951ee83d3['poster_path'] ? 'https://image.tmdb.org/t/p/w600_and_h900_bestv2' . $b41097c951ee83d3['poster_path'] : (XUI::fCa722697178454b($d02ef9ae10a41939['cover']) ?: ''));
 
 label372:
 
@@ -279,7 +279,7 @@ goto label372;
 label556:
 
 $af55af2273851465 = array_rand($b41097c951ee83d3['images']['backdrops']);
-$da347709f6cb60f4 = ($b41097c951ee83d3['images']['backdrops'][$af55af2273851465] ? 'https://image.tmdb.org/t/p/w1280' . $b41097c951ee83d3['images']['backdrops'][$af55af2273851465]['file_path'] : XUI::FCa722697178454B(json_decode($d02ef9ae10a41939['backdrop_path'], true)[0]) ?: '');
+$da347709f6cb60f4 = ($b41097c951ee83d3['images']['backdrops'][$af55af2273851465] ? 'https://image.tmdb.org/t/p/w1280' . $b41097c951ee83d3['images']['backdrops'][$af55af2273851465]['file_path'] : (XUI::FCa722697178454B(json_decode($d02ef9ae10a41939['backdrop_path'], true)[0]) ?: ''));
 goto label358;
 
 label588:

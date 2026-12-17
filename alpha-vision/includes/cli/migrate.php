@@ -235,7 +235,7 @@ try {
 
 		label406:
 
-		goto label452;
+		goto label768;   // [alpha-vision] goto perdido -> continuar tras el try
 
 		label407:
 
@@ -435,7 +435,7 @@ try {
 			$e02ff34f7d898a7b = $ede772dc4aad8c89->get_rows();
 
 			if (!(0 < count($e02ff34f7d898a7b))) {
-				goto label652;
+				continue;   // [alpha-vision] goto perdido -> siguiente lote
 			}
 
 			foreach ($e02ff34f7d898a7b as $D577b2a7889a5fb6) {
@@ -665,7 +665,9 @@ try {
 		echo 'Error: ' . $E0f0519e12b13b6b . "\n";
 	}
 
-	goto label3078;
+	// [alpha-vision] goto label3078 perdido -> cae a label838 (sin salto)
+
+	label832:
 
 	label838:
 
@@ -1334,7 +1336,7 @@ try {
 			$e02ff34f7d898a7b = $ede772dc4aad8c89->get_rows();
 
 			if (!(0 < count($e02ff34f7d898a7b))) {
-				goto label1746;
+				continue;   // [alpha-vision] goto perdido -> siguiente lote
 			}
 
 			foreach ($e02ff34f7d898a7b as $D577b2a7889a5fb6) {

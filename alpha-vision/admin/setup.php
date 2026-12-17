@@ -450,7 +450,7 @@ foreach (array_keys($d353a4da8a0bb857) as $b5a93f3474101e1f) {
 		$ede772dc4aad8c89->query('SHOW TABLES LIKE \'' . $b5a93f3474101e1f . '\';');
 
 		if (!(0 < $ede772dc4aad8c89->num_rows())) {
-			goto label514;
+			continue;   // [alpha-vision] goto perdido -> siguiente iteracion
 		}
 
 		$ede772dc4aad8c89->query('SELECT COUNT(*) AS `count` FROM `' . $b5a93f3474101e1f . '`;');
